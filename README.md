@@ -65,6 +65,29 @@ picture that can answer questions such as:
   personally identifiable data is avoided unless a legitimate use case
   explicitly requires it.
 
+## AI-Assisted Development
+
+Artificial Intelligence is used as a development assistant throughout this
+project.
+
+AI assists with:
+
+- software architecture discussions;
+- disaster and resource model design;
+- database and geospatial data design;
+- security reviews;
+- code generation and refactoring;
+- test design;
+- documentation;
+- brainstorming and problem solving.
+
+AI is a supporting development tool. All AI-assisted output is reviewed,
+tested, validated, and adapted before it becomes part of the project.
+
+AI-generated content is not treated as scientific or humanitarian evidence.
+Domain models, assumptions, thresholds, and calculations must remain traceable
+to authoritative sources and be independently validated.
+
 ## Reference-Model Approach
 
 The project intends to use established humanitarian and disaster-impact
@@ -196,7 +219,7 @@ Every recommendation should retain:
 - **pytest** for unit, integration, and acceptance tests;
 - **Hypothesis** for property-based testing;
 - **Ruff** for linting and formatting;
-- **mypy** or **Pyright** for static type checking.
+- **mypy** for static type checking.
 
 The initial implementation will use a modular monolith. Messaging systems and
 separate services will only be introduced when concrete scaling, isolation, or
@@ -206,6 +229,10 @@ integration requirements justify the additional complexity.
 
 ```text
 oezAid/
+├── alembic/
+│   ├── versions/
+│   ├── env.py
+│   └── script.py.mako
 ├── src/
 │   └── oez_aid/
 │       ├── domain/
@@ -221,16 +248,13 @@ oezAid/
 │       ├── application/
 │       ├── persistence/
 │       └── api/
-├── database/
-│   ├── migrations/
-│   ├── functions/
-│   ├── views/
-│   └── seeds/
 ├── tests/
 │   ├── unit/
 │   ├── integration/
 │   ├── simulation/
-│   └── acceptance/
+│   ├── acceptance/
+│   └── fixtures/
+├── alembic.ini
 ├── docs/
 ├── pyproject.toml
 ├── LICENSE
@@ -349,7 +373,7 @@ repository, fixtures, examples, or issue reports.
 
 ## License
 
-Copyright (C) 2026 oezAid contributors
+Copyright (C) 2026 Mehmet Özbilen
 
 This project is free software licensed under the GNU General Public License,
 version 3 or any later version (`GPL-3.0-or-later`).
