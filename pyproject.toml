@@ -87,6 +87,7 @@ select = [
     "SIM",   # flake8-simplify
     "SLF",   # flake8-self
     "T20",   # flake8-print
+    "TID",   # flake8-tidy-imports
     "TRY",   # tryceratops
     "UP",    # pyupgrade
     "W",     # pycodestyle warnings
@@ -98,6 +99,9 @@ select = [
     "S101",     # Assertions are the purpose of tests
     "SLF001",   # Tests may verify internal state
 ]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
 
 [tool.ruff.lint.isort]
 known-first-party = ["oez_aid"]
