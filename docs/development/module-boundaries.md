@@ -8,12 +8,28 @@ corresponding behavior exists.
 
 ## Current state
 
-The repository currently contains the `oez_aid` package shell. Domain,
-simulation, ingestion, planning, application, persistence, and API packages
+The repository contains the `oez_aid` package with two domain packages.
+`oez_aid.domain.population` exposes `PopulationCount`, and
+`oez_aid.domain.geography` exposes `Coordinate` and `BoundingBox`, each with
+the errors that guard their invariants.
+
+Simulation, ingestion, planning, application, persistence, and API packages
 are created when their first real behavior is introduced.
 
 The top-level areas described in the README are a working direction, not a
 settled dependency graph.
+
+## Observed dependencies
+
+The imports that exist between project modules today are:
+
+- `geography.bounding_box` imports `geography.coordinate`
+- each package's `__init__.py` imports the modules of its own package
+- tests import package public surfaces only
+
+No domain package imports another. No top-level area imports another, because
+only `domain` exists. There is no layering to enforce yet, which is why this
+document states rules instead of a dependency graph.
 
 ## Package ownership
 
@@ -37,6 +53,18 @@ Internal modules may use their package's concrete module paths when assembling
 the public surface. See
 [Coding Standards](coding-standards.md#public-package-api).
 
+A module also reaches a sibling through that sibling's concrete module path
+rather than through its own package surface. Importing the surface from inside
+the package re-enters a module that is still initializing:
+
+```python
+# in oez_aid/domain/geography/bounding_box.py
+from oez_aid.domain.geography.coordinate import Coordinate
+```
+
+Both forms are absolute. Ruff's `TID` rules reject relative imports in every
+module.
+
 ## Domain independence
 
 Domain code expresses disaster-response concepts and their invariants. It must
@@ -53,6 +81,25 @@ letting infrastructure representations leak into the domain.
 
 This rule is meaningful before a complete layer graph exists and therefore
 applies from the first domain type.
+
+## Dependencies between domain packages
+
+A domain package may depend on another domain package through its public
+surface. The domain is one layer. Forcing every concept that spans two
+packages into a third one, or copying a value object to avoid the import,
+would cost more than the dependency does.
+
+Two constraints apply:
+
+- Depend on the other package's public surface, never on its internal
+  modules.
+- Keep these dependencies acyclic. When two packages need each other, either
+  the shared concept belongs in a package both depend on, or the split between
+  them is wrong.
+
+No such dependency exists yet. The rule is recorded now because two domain
+packages exist, so that the first type spanning both remains a modelling
+decision instead of becoming an architecture decision.
 
 ## Provisional top-level areas
 
@@ -76,7 +123,8 @@ dependencies between every pair of areas.
 The project has not yet fixed:
 
 - the dependency direction between the provisional top-level areas
-- whether separate domain packages may import one another
+- whether a shared domain package is needed for concepts that several domain
+  packages depend on
 - whether persistence maps domain objects directly or through application
   data structures
 - whether architecture rules are enforced with import-linter or a custom
@@ -97,3 +145,16 @@ Review this document when any of the following first occurs:
 
 The review must turn observed dependencies into explicit rules; it must not
 retrofit a diagram that contradicts the code.
+
+## Review log
+
+Each review is recorded so that a later reader can tell which rules were
+tested against the code and which were only carried forward.
+
+### 2026-08-03 — a second domain package was introduced
+
+`oez_aid.domain.geography` joined `oez_aid.domain.population`. The review found
+no dependency between domain packages and none between top-level areas. It
+replaced the description of the repository as a package shell, recorded the
+sibling-import form, and settled whether domain packages may depend on one
+another. Nothing in the document contradicted the code.
