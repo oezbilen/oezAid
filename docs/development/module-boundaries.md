@@ -8,10 +8,11 @@ corresponding behavior exists.
 
 ## Current state
 
-The repository contains the `oez_aid` package with two domain packages.
-`oez_aid.domain.population` exposes `PopulationCount`, and
-`oez_aid.domain.geography` exposes `Coordinate` and `BoundingBox`, each with
-the errors that guard their invariants.
+The repository contains the `oez_aid` package with three domain packages.
+`oez_aid.domain.population` exposes `PopulationCount`,
+`oez_aid.domain.geography` exposes `Coordinate` and `BoundingBox`, and
+`oez_aid.domain.chronology` exposes `Instant`. Each package also exposes the
+errors that guard its invariants.
 
 Simulation, ingestion, planning, application, persistence, and API packages
 are created when their first real behavior is introduced.
