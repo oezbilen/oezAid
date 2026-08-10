@@ -7,9 +7,8 @@ justify. It deliberately avoids declaring a complete architecture before the
 corresponding behavior exists.
 
 ## Current state
-
 The repository contains the `oez_aid` package with three domain packages.
-`oez_aid.domain.population` exposes `PopulationCount`,
+`oez_aid.domain.population` exposes `PopulationCount` and `PopulationEstimate`,
 `oez_aid.domain.geography` exposes `Coordinate` and `BoundingBox`, and
 `oez_aid.domain.chronology` exposes `Instant` and `TimeWindow`. Each package
 also exposes the errors that guard its invariants.
@@ -26,12 +25,15 @@ The imports that exist between project modules today are:
 
 - `geography.bounding_box` imports `geography.coordinate`
 - `chronology.time_window` imports `chronology.instant`
+- `population.population_estimate` imports `population.population_count`
 - each package's `__init__.py` imports the modules of its own package
 - tests import package public surfaces only
 
-No domain package imports another. No top-level area imports another, because
-only `domain` exists. There is no layering to enforce yet, which is why this
-document states rules instead of a dependency graph.
+The first three entries are the same shape: a value object built on another
+depends on it inside their shared package. No domain package imports another.
+No top-level area imports another, because only `domain` exists. There is no
+layering to enforce yet, which is why this document states rules instead of a
+dependency graph.
 
 ## Package ownership
 
