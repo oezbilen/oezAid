@@ -1,11 +1,12 @@
 """Geographic positions as domain value objects."""
 
 from dataclasses import dataclass
+from typing import Final
 
-MINIMUM_LATITUDE_DEGREES = -90.0
-MAXIMUM_LATITUDE_DEGREES = 90.0
-MINIMUM_LONGITUDE_DEGREES = -180.0
-MAXIMUM_LONGITUDE_DEGREES = 180.0
+MINIMUM_LATITUDE_DEGREES: Final = -90.0
+MAXIMUM_LATITUDE_DEGREES: Final = 90.0
+MINIMUM_LONGITUDE_DEGREES: Final = -180.0
+MAXIMUM_LONGITUDE_DEGREES: Final = 180.0
 
 
 class LatitudeOutOfRangeError(ValueError):
