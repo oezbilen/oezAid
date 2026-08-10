@@ -1,10 +1,12 @@
+from typing import Final
+
 import pytest
 
 from oez_aid.domain.population import PopulationCount, PopulationEstimate, UnorderedEstimateError
 
-LOWEST = PopulationCount(1_200)
-LIKELY = PopulationCount(1_800)
-HIGHEST = PopulationCount(2_500)
+LOWEST: Final = PopulationCount(1_200)
+LIKELY: Final = PopulationCount(1_800)
+HIGHEST: Final = PopulationCount(2_500)
 
 
 def test_population_estimate_exposes_its_values() -> None:
