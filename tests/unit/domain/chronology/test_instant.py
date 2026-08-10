@@ -33,3 +33,10 @@ def test_instant_rejects_a_moment_without_a_time_zone() -> None:
 
     with pytest.raises(MissingTimeZoneError):
         Instant(moment)
+
+
+def test_instant_orders_moments_by_their_point_in_time() -> None:
+    nine_utc = Instant(datetime(2026, 3, 14, 11, 0, tzinfo=UTC_PLUS_TWO))
+    ten_utc = Instant(datetime(2026, 3, 14, 10, 0, tzinfo=UTC))
+
+    assert nine_utc < ten_utc
