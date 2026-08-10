@@ -15,3 +15,7 @@ def test_population_count_accepts_zero_as_a_legitimate_count() -> None:
 def test_population_count_rejects_a_negative_value(value: int) -> None:
     with pytest.raises(NegativePopulationCountError):
         PopulationCount(value)
+
+
+def test_population_count_orders_by_its_value() -> None:
+    assert PopulationCount(1_200) < PopulationCount(1_800)
