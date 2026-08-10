@@ -14,7 +14,7 @@ class MissingTimeZoneError(ValueError):
         )
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, order=True, slots=True)
 class Instant:
     """A single point in time, held in UTC.
 
@@ -23,6 +23,10 @@ class Instant:
     different offsets compare equal. A moment without a time zone is rejected
     rather than assumed to be local time: that assumption would quietly make
     the value depend on the machine that reads it.
+
+    Instants compare by the moment they denote. Because that moment is held in
+    UTC, the comparison answers which point in time came first and not which
+    wall clock showed the smaller number.
 
     The current time is never read here. A domain value receives the moment it
     describes; asking a clock belongs outside the domain.

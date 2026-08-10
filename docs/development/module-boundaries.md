@@ -11,8 +11,8 @@ corresponding behavior exists.
 The repository contains the `oez_aid` package with three domain packages.
 `oez_aid.domain.population` exposes `PopulationCount`,
 `oez_aid.domain.geography` exposes `Coordinate` and `BoundingBox`, and
-`oez_aid.domain.chronology` exposes `Instant`. Each package also exposes the
-errors that guard its invariants.
+`oez_aid.domain.chronology` exposes `Instant` and `TimeWindow`. Each package
+also exposes the errors that guard its invariants.
 
 Simulation, ingestion, planning, application, persistence, and API packages
 are created when their first real behavior is introduced.
@@ -25,6 +25,7 @@ settled dependency graph.
 The imports that exist between project modules today are:
 
 - `geography.bounding_box` imports `geography.coordinate`
+- `chronology.time_window` imports `chronology.instant`
 - each package's `__init__.py` imports the modules of its own package
 - tests import package public surfaces only
 
