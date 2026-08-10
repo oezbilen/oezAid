@@ -1,10 +1,11 @@
 from datetime import UTC, datetime, timedelta, timezone
+from typing import Final
 
 import pytest
 
 from oez_aid.domain.chronology import Instant, MissingTimeZoneError
 
-UTC_PLUS_TWO = timezone(timedelta(hours=2))
+UTC_PLUS_TWO: Final = timezone(timedelta(hours=2))
 
 
 def test_instant_exposes_its_moment() -> None:

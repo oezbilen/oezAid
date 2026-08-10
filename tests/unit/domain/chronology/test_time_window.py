@@ -1,11 +1,12 @@
 from datetime import UTC, datetime
+from typing import Final
 
 import pytest
 
 from oez_aid.domain.chronology import EmptyTimeWindowError, Instant, TimeWindow
 
-START = Instant(datetime(2026, 3, 14, 9, 0, tzinfo=UTC))
-END = Instant(datetime(2026, 3, 14, 12, 0, tzinfo=UTC))
+START: Final = Instant(datetime(2026, 3, 14, 9, 0, tzinfo=UTC))
+END: Final = Instant(datetime(2026, 3, 14, 12, 0, tzinfo=UTC))
 
 
 def test_time_window_exposes_its_bounds() -> None:

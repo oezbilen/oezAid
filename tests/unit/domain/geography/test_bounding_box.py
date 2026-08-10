@@ -1,9 +1,11 @@
+from typing import Final
+
 import pytest
 
 from oez_aid.domain.geography import BoundingBox, Coordinate, InvertedBoundingBoxError
 
-SOUTH_WEST = Coordinate(52.3, 13.0)
-NORTH_EAST = Coordinate(52.7, 13.8)
+SOUTH_WEST: Final = Coordinate(52.3, 13.0)
+NORTH_EAST: Final = Coordinate(52.7, 13.8)
 
 
 def test_bounding_box_exposes_its_corners() -> None:
