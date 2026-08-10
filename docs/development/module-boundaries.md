@@ -7,11 +7,13 @@ justify. It deliberately avoids declaring a complete architecture before the
 corresponding behavior exists.
 
 ## Current state
-The repository contains the `oez_aid` package with three domain packages.
+
+The repository contains the `oez_aid` package with four domain packages.
 `oez_aid.domain.population` exposes `PopulationCount` and `PopulationEstimate`,
-`oez_aid.domain.geography` exposes `Coordinate` and `BoundingBox`, and
-`oez_aid.domain.chronology` exposes `Instant` and `TimeWindow`. Each package
-also exposes the errors that guard its invariants.
+`oez_aid.domain.geography` exposes `Coordinate` and `BoundingBox`,
+`oez_aid.domain.chronology` exposes `Instant` and `TimeWindow`, and
+`oez_aid.domain.seismology` exposes `Magnitude`. Each package also exposes the
+errors that guard its invariants.
 
 Simulation, ingestion, planning, application, persistence, and API packages
 are created when their first real behavior is introduced.
